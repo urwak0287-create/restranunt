@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserve - delicious</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- CSS Connect -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">delicious</div>
+        <ul class="nav-links">
+            <li><a href="index .html">HOME</a></li>
+            <li><a href="menu.html">MENU</a></li>
+            <li><a href="philosophy.html">PHILOSOPHY</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+        <a href="reserve.html" class="btn-reserve">RESERVE</a>
+    </nav>
+
+    <!-- RESERVE FORM SECTION -->
+    <section style="padding: 140px 20px; max-width: 600px; margin: 0 auto;">
+        <h2 style="text-align: center; font-size: 36px; font-weight: 300; margin-bottom: 10px;">RESERVE A TABLE</h2>
+        <p style="text-align: center; color: #888; margin-bottom: 50px;">Book your table at Delicious</p>
+        
+        <form style="display: flex; flex-direction: column; gap: 20px;">
+            <input type="text" placeholder="Your Name" required style="padding: 15px; border: 1px solid #ddd; font-family: 'Poppins'; font-size: 14px;">
+            
+            <input type="email" placeholder="Your Email" required style="padding: 15px; border: 1px solid #ddd; font-family: 'Poppins'; font-size: 14px;">
+            
+            <input type="tel" placeholder="Phone Number" required style="padding: 15px; border: 1px solid #ddd; font-family: 'Poppins'; font-size: 14px;">
+            
+            <div style="display: flex; gap: 20px;">
+                <input type="date" required style="padding: 15px; border: 1px solid #ddd; font-family: 'Poppins'; font-size: 14px; width: 50%;">
+                <input type="time" required style="padding: 15px; border: 1px solid #ddd; font-family: 'Poppins'; font-size: 14px; width: 50%;">
+            </div>
+
+            <input type="number" placeholder="Number of Guests" min="1" required style="padding: 15px; border: 1px solid #ddd; font-family: 'Poppins'; font-size: 14px;">
+            
+            <textarea placeholder="Special Requests" rows="4" style="padding: 15px; border: 1px solid #ddd; font-family: 'Poppins'; font-size: 14px;"></textarea>
+            
+            <button type="submit" class="btn-reserve" style="border: none; cursor: pointer; width: 100%; font-size: 16px;">BOOK NOW</button>
+        </form>
+    </section>
+
+</body>
+</html>
+  

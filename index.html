@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DELICIOUS | Exquisite French Dining</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+<style>
+
+.material-symbols-outlined{
+font-variation-settings:'FILL'0,'wght'400,'GRAD'0,'opsz'24;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Hanken Grotesk',sans-serif;
+background:#16130b;
+color:white;
+overflow-x:hidden;
+}
+
+.scroll-reveal{
+opacity:0;
+transform:translateY(30px);
+transition:.8s;
+}
+
+.reveal-visible{
+opacity:1;
+transform:translateY(0);
+}
+
+.gold-glow:focus{
+box-shadow:0 0 15px rgba(212,175,55,.4);
+}
+
+</style>
+
+<script>
+
+tailwind.config={
+darkMode:"class",
+theme:{
+extend:{
+colors:{
+background:"#16130b",
+surface:"#1f1b13",
+primary:"#f2ca50",
+secondary:"#ffe2ab",
+text:"#ffffff"
+}
+}
+}
+}
+
+</script>
+
+</head>
+
+<body class="bg-background text-white">
+
+<!-- Drawer -->
+
+<div id="nav-drawer"
+class="fixed inset-0 z-50 pointer-events-none">
+
+<div id="drawer-overlay"
+class="absolute inset-0 bg-black/70 opacity-0 transition duration-500"></div>
+
+<div id="drawer-content"
+class="absolute left-0 top-0 h-full w-72 bg-surface -translate-x-full transition duration-500 p-6">
+
+<div class="flex justify-between items-center mb-8">
+
+<h2 class="text-2xl font-bold text-primary">
+DELICIOUS
+</h2>
+
+<button onclick="toggleDrawer()">
+<span class="material-symbols-outlined">close</span>
+</button>
+
+</div>
+
+<nav class="space-y-5">
+
+<a href="#about" class="block hover:text-primary">About</a>
+
+<a href="#menu" class="block hover:text-primary">Menu</a>
+
+<a href="#gallery" class="block hover:text-primary">Gallery</a>
+
+<a href="#reservations" class="block hover:text-primary">Reservation</a>
+
+<a href="#contact" class="block hover:text-primary">Contact</a>
+
+</nav>
+
+</div>
+
+</div>
+
+<header class="fixed top-0 left-0 w-full bg-black/60 backdrop-blur-md flex justify-between items-center px-6 py-4 z-40">
+
+<button onclick="toggleDrawer()">
+<span class="material-symbols-outlined">menu</span>
+</button>
+
+<h1 class="text-2xl font-bold text-primary">
+DELICIOUS
+</h1>
+
+<a href="#reservations"
+class="bg-primary text-black px-5 py-2 rounded-full font-semibold">
+
+Reserve
+
+</a>
+
+</header>
+
+<!-- HERO -->
+
+<section class="relative h-screen">
+
+<img
+src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9JhBsLAKWnIcnDgdpFqBQcnHRvvMI-IxZgtdJAfEaNDLftB72QA4nJtBkoAA-8h6RpTq1gB0XEJFGkz3-izknNklbNTkiTMqikq4D7r6vVYUVTZF5-pU_uysch3Y4cevh3rdXsKb3GmfYMawPaFlH3gRbJDXa-GECHi_mAEyZoZU9Oh13Cuaa_Etpr6jEOXXdPsDRglc1B3himXpGaSUhCMfzBV9LX_zjVYKVb7ET91MQgO-fh08Uow"
+class="absolute inset-0 w-full h-full object-cover">
+
+<div class="absolute inset-0 bg-black/60"></div>
+
+<div class="relative z-10 h-full flex flex-col justify-center px-8">
+
+<h1 class="text-6xl font-bold text-primary mb-4">
+L'Art Culinaire
+</h1>
+
+<p class="text-xl mb-8">
+Exquisite Flavors, Timeless Elegance
+</p>
+
+<a href="#reservations"
+class="bg-primary text-black px-8 py-4 rounded-full w-fit font-bold">
+
+Reserve A Table
+
+</a>
+
+</div>
+
+</section><!-- ABOUT SECTION -->
+
+<section id="about" class="py-24 px-8 bg-surface">
+
+<div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+
+<div class="scroll-reveal">
+
+<h2 class="text-5xl text-primary font-bold mb-6">
+Our Story
+</h2>
+
+<p class="text-gray-300 leading-8">
+
+Born from the rich traditions of French cuisine,
+L'Art Culinaire blends timeless elegance with
+modern culinary excellence.
+
+Every dish is prepared with passion, premium
+ingredients and artistic presentation to create
+an unforgettable dining experience.
+
+</p>
+
+</div>
+
+<div class="scroll-reveal">
+
+<img
+src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJFUzWhXMKI3noMqjBTOZFIE5nUYjKwHvR45IJHsiBr5bxKqXyGW5U8BANhJaFfUBuJLNj6t_mjsogIjmK68SMGI9TxmooMR1Fyy2Ty4Cn62IJWYl74RkpcDqncBD3jiLBIXG098o-v2UmvRA3jfNsPOkj-m59l99EbepqC76AzPchQNXoLEX7F86QUF8TeCC23xH_sc53lYGW8dX93OlpU8S37eaQN01JF_wmlX2K-9ec3CmfSYrwfg"
+class="rounded-xl w-full">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MENU -->
+
+<section id="menu" class="py-24 px-8">
+
+<div class="max-w-6xl mx-auto">
+
+<h2 class="text-5xl text-primary text-center font-bold mb-16">
+
+Our Signature Menu
+
+</h2>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="bg-surface rounded-xl overflow-hidden">
+
+<img
+src="https://lh3.googleusercontent.com/aida-public/AB6AXuDScgH8_M939qGjfFg2OUyCAVXq0dMp9ZQUwfbygCNve94gyRnKFCpxccThVtCs6mseIPx2qk-KuchZoyqK7NIT6inrFd40jl_7Z795bNaYFSKuxrdv1WU2O4D_hQmo_WpOBZeMCxf6ilsD5thyVpsA8q1-IFBaL1ySqKc564V_MtfNTUfZe6HLNex6oY6v5dj7Xzs37zdtNi2BAw4doENEhC1QYwwLuHzVBFt2MfHZD1Z6GdP1Q6VtWQ"
+class="w-full h-64 object-cover">
+
+<div class="p-6">
+
+<h3 class="text-2xl font-bold text-primary">
+Escargots
+</h3>
+
+<p class="text-gray-300 mt-3">
+Traditional French snails with garlic butter.
+</p>
+
+<p class="text-yellow-400 text-xl mt-4">
+€24
+</p>
+
+</div>
+
+</div>
+
+<div class="bg-surface rounded-xl overflow-hidden">
+
+<img
+src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYa23MruAHWoeGutZzm4VwfmH7o8p3ChlESHDxHmi1zCYIygnEDBfOAQlBX17L0tb_J198YO8ZfN5Ocw3uEdkUHS5VHbO196MpNgIPWP6AttfRSuMMwy2fTPiPt_yn3YcBRpmhils8ctbhO1p5d7IkgSq53KrunsKK81tO65YwGwyJkpZFrtvfCq0yK71R6o_Gbu4Pf3oG74e6x3mLAXYmmLirr_7n2ido3rbK1M6yTm9Qal_RqABwDw"
+class="w-full h-64 object-cover">
+
+<div class="p-6">
+
+<h3 class="text-2xl font-bold text-primary">
+Coq au Vin
+</h3>
+
+<p class="text-gray-300 mt-3">
+Slow cooked chicken with red wine sauce.
+</p>
+
+<p class="text-yellow-400 text-xl mt-4">
+€38
+</p>
+
+</div>
+
+</div>
+
+<div class="bg-surface rounded-xl overflow-hidden">
+
+<img
+src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6wMXts__s75EQrngsLDT9OFgp-a1NoUSZ3aL1vUfDWgzD2WzQRj5rzD-efJo6eZxWTY8O0qvoSQZ2L6TT2DVYDPNjBrHthxZKr3ePmxoofuxe6r2C-Y2dLoi_I-hn0h_jw0bmHRA4eUh621LmftthZvjYmjgxr4kx0hhFs7N2vfEHNXAhYz1xMCoQfXf05TXmcGXwN9vPzVWQoMWCWIb1lwV0xfBs5Ncvu9J3aAHoEsjUnQ-Che-FlA"
+class="w-full h-64 object-cover">
+
+<div class="p-6">
+
+<h3 class="text-2xl font-bold text-primary">
+Crème Brûlée
+</h3>
+
+<p class="text-gray-300 mt-3">
+Classic French dessert with caramel topping.
+</p>
+
+<p class="text-yellow-400 text-xl mt-4">
+€18
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section><!-- ================= GALLERY ================= -->
+
+<section id="gallery" class="py-24 px-8 bg-surface">
+
+<div class="max-w-6xl mx-auto">
+
+<h2 class="text-5xl text-primary text-center font-bold mb-12">
+Gallery
+</h2>
+
+<div class="grid md:grid-cols-4 grid-cols-2 gap-4">
+
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoKyDsAEGcFHr991JiHM7H2EFbM4KO2jj9eJ0li1fjdOgDEejbHCMYiB1SbTqYkS7xgu4oNxhQo-xmdV-LZExtbPCua_J2W8G458KpY8x6ZGX8tzARVkAQoCPnNHJx3L46DNwmfZWB9iat-6Vy8ApeQ_sNnSID5I5OAqhQAF_uyQRVUgIInDZ9o6oBhzGN056m13wTtAq1dUfzc2saojoaMcS2oNsje6SJoGCjvF7MWyXsjaNXzrwl9w" class="rounded-lg">
+
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJWVFF6p4GzrMnF_pEWVPr_cwiJuweugkmqb5k3m5eLS5R0vAnvSvBCkhBAQuQjkFfwKGQqTMQxoa2lLPfDle3OwgS-fEd2CJFK82gn2GTCG5Jb3Cb3JAOYyLQFwInfvE2viCPIqo5RNMyzg4Mu69k5mezYqx817-D2z7zM7BYzNM8Rppr-Ps-hxxIsYnqFUfCyxxbxynV7TaosQ6ErKam55rukXRU1VBczKEz2tRgeOw_4pyTTmm6RQ" class="rounded-lg">
+
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYJyGfpcVxRrs7mFfjAHwFZ2Tt4UfRvCGLloqvtAk1eK10UfyCtDsWIUcT0bKjRHKXnkRwXdvroDFNaGllX7jQUqnrbII-lbICaCBgJzweXbmk82wK-J5odqsPAN-jsoWTj5d_39zuyv9mD1T18sK9JwUueypuLGYrNSXbSUGjdRqI1o-C3jPBfyGvU-0Wu77ubw5aIwo-SqSuG2UPGZSo7diSO0-MKjmeqklwhexqTrPlh3ZHbiMvPw" class="rounded-lg">
+
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtqHe-r6ZWU_xT-WuQfE4RV1DVfEVvD6Q2oG_FFeDtbF66adhPFeMdXCoNmNMR-xJdwZQMIyuRfF61yg7YB5LlyCpgJBFhlH6jjIGSXA0bskqqS9jV9yV_fv_31WOdTfJKqZNqE7uj2nGqbj7tLIOoMn22UkD2cqhvFGk8xcwNiTn0YlSSKO8tWVYctxCwnYxLyyV1MxFTdzMUwwpeAySy-B10t8CH0b4wcuTl6Tyn1lv1gq1q4J9ucQ" class="rounded-lg">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= RESERVATION ================= -->
+
+<section id="reservations" class="py-24 px-8">
+
+<div class="max-w-xl mx-auto">
+
+<h2 class="text-4xl text-primary text-center font-bold mb-10">
+Reserve A Table
+</h2>
+
+<form id="reservationForm" class="space-y-5">
+
+<input type="date" class="w-full p-4 rounded bg-gray-800">
+
+<select class="w-full p-4 rounded bg-gray-800">
+<option>6:00 PM</option>
+<option>7:30 PM</option>
+<option>9:00 PM</option>
+</select>
+
+<input type="number" placeholder="Guests" class="w-full p-4 rounded bg-gray-800">
+
+<button class="w-full bg-yellow-500 text-black p-4 rounded font-bold">
+Reserve Now
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- SUCCESS POPUP -->
+
+<div id="successPopup" class="fixed inset-0 hidden items-center justify-center bg-black/70">
+
+<div class="bg-white text-center rounded-xl p-8 w-80">
+
+<h2 class="text-3xl text-green-600 font-bold">
+🎉 Booking Confirmed
+</h2>
+
+<p class="text-gray-700 mt-3">
+Your reservation has been submitted successfully.
+</p>
+
+<button id="closePopup"
+class="mt-6 bg-yellow-500 text-black px-6 py-2 rounded">
+OK
+</button>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer id="contact" class="bg-black py-10 text-center">
+
+<h2 class="text-primary text-3xl font-bold">
+DELICIOUS
+</h2>
+
+<p class="mt-3">
+12 Rue de la Paix, Paris
+</p>
+
+<p>
++33 1 42 61 00 00
+</p>
+
+<p class="mt-5 text-gray-400">
+© 2026 Delicious Restaurant
+</p>
+
+</footer>
+
+<script>
+
+function toggleDrawer(){
+
+const drawer=document.getElementById("nav-drawer");
+const overlay=document.getElementById("drawer-overlay");
+const content=document.getElementById("drawer-content");
+
+drawer.classList.toggle("pointer-events-none");
+overlay.classList.toggle("opacity-0");
+content.classList.toggle("-translate-x-full");
+
+}
+
+document.addEventListener("DOMContentLoaded",function(){
+
+const form=document.getElementById("reservationForm");
+const popup=document.getElementById("successPopup");
+const close=document.getElementById("closePopup");
+
+form.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+popup.classList.remove("hidden");
+popup.classList.add("flex");
+
+form.reset();
+
+});
+
+close.addEventListener("click",function(){
+
+popup.classList.add("hidden");
+popup.classList.remove("flex");
+
+});
+
+});
+
+</script>
+
+</body>
+</html>

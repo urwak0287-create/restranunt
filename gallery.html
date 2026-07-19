@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gallery | Delicious</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .magazine-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#1b1c19",
+                    "inverse-primary": "#c8c6c5",
+                    "tertiary-container": "#261900",
+                    "secondary-fixed-dim": "#ffb68d",
+                    "tertiary-fixed": "#ffdea5",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#672c00",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#1c1b1b",
+                    "secondary": "#9a4600",
+                    "tertiary": "#000000",
+                    "on-tertiary-container": "#a17f3b",
+                    "on-primary-fixed-variant": "#474746",
+                    "tertiary-fixed-dim": "#e9c176",
+                    "error": "#ba1a1a",
+                    "primary-container": "#1c1b1b",
+                    "surface-dim": "#dbdad5",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#eae8e3",
+                    "surface-container": "#f0eee9",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#5f5e5e",
+                    "outline": "#747878",
+                    "surface-container-highest": "#e4e2dd",
+                    "on-primary-container": "#858383",
+                    "on-secondary-fixed-variant": "#763400",
+                    "outline-variant": "#c4c7c7",
+                    "secondary-fixed": "#ffdbc9",
+                    "surface-variant": "#e4e2dd",
+                    "inverse-on-surface": "#f2f1ec",
+                    "primary": "#000000",
+                    "on-tertiary-fixed-variant": "#5d4201",
+                    "inverse-surface": "#30312e",
+                    "on-background": "#1b1c19",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#321200",
+                    "surface": "#fbf9f4",
+                    "secondary-container": "#fd8a3e",
+                    "surface-container-low": "#f5f3ee",
+                    "on-tertiary-fixed": "#261900",
+                    "surface-bright": "#fbf9f4",
+                    "primary-fixed": "#e5e2e1",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "background": "#fbf9f4",
+                    "on-surface-variant": "#444748"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1200px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "unit": "8px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "display-lg": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary scale-95 active:opacity-80 transition-transform" data-icon="menu">menu</button>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface hover:text-secondary transition-colors font-label-caps text-label-caps" href="#">Philosophy</a>
+<a class="text-on-surface hover:text-secondary transition-colors font-label-caps text-label-caps" href="#">Menu</a>
+</nav>
+</div>
+<a class="font-display-lg text-headline-md tracking-widest text-primary absolute left-1/2 -translate-x-1/2" href="/">EPICUREAN MODERN</a>
+<div class="flex items-center gap-8">
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-secondary font-bold border-b border-secondary font-label-caps text-label-caps" href="#">Gallery</a>
+<a class="text-on-surface hover:text-secondary transition-colors font-label-caps text-label-caps" href="#">Reservations</a>
+</nav>
+<button class="bg-primary text-on-primary px-6 py-2 font-label-caps text-label-caps tracking-widest hover:bg-secondary transition-all duration-300">RESERVE</button>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Hero Section -->
+<section class="mb-24 text-center reveal-on-scroll">
+<span class="font-label-caps text-label-caps text-secondary mb-4 block">VISUAL POETRY</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6">A Study in Texture &amp; Taste</h1>
+<p class="max-w-2xl mx-auto font-body-lg text-body-lg text-on-surface-variant">
+                Experience the intersection of architectural precision and organic culinary artistry through our curated visual chronicle.
+            </p>
+</section>
+<!-- Magazine Style Bento Grid -->
+<section class="magazine-grid">
+<!-- Large Feature Image -->
+<div class="col-span-12 md:col-span-8 row-span-2 group overflow-hidden relative reveal-on-scroll">
+<div class="aspect-[4/5] md:aspect-[16/11] overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A wide-angle, cinematic shot of a modern, minimalist restaurant interior during golden hour. Soft sunlight streams through floor-to-ceiling windows, illuminating charcoal-grey limestone floors and blonde wood tables. The atmosphere is sophisticated and airy, with subtle gold accents on light fixtures. The aesthetic is clean luxury, using the Epicurean Modern palette of soft whites and deep blacks." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_K1zZlI8Si_75iS0-RylCulpmMU9sqaJ1ilgi8BBFxOnjuXJLGxJly3yidGHmHXATM6yPg63QyGuBfd6wnbb1d4GDkLoPiWScaCJMG0RT5qa5g_2uRp62o-XrzQIeif9EouAJNFD3ioRrG0-C9viCAlFAOkqFMU_fFWRn-xBKlL4g5YzHB7tWnJRFuEeDXiD31KUIXp_ADv-PeW4HyLomgufREUjYi2_u9aESiS85VuGpU3wLhTtUBw"/>
+</div>
+<div class="absolute bottom-8 left-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+<p class="font-label-caps text-label-caps tracking-widest">INTERIOR NO. 04</p>
+<h3 class="font-display-lg text-headline-md">The West Wing Atrium</h3>
+</div>
+</div>
+<!-- Vertical Portrait -->
+<div class="col-span-12 md:col-span-4 group overflow-hidden reveal-on-scroll" style="transition-delay: 100ms;">
+<div class="aspect-[3/4] overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="An extreme close-up of a meticulously plated dessert featuring a single, glossy sphere of dark chocolate ganache resting on a bed of gold-flecked hazelnut crumble. A thin, crystalline sugar shard arcs gracefully over the dish. The lighting is dramatic and moody, highlighting the textures and high-contrast blacks and creams of the refined culinary presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbw1I3PDpjC_m8pZVaP96skx1ITilMK0VX3bCIjyQtYWkFflEgcWTXFTm7ExZ-cy15NfFOubsUWNVBuaxlUnnbvkgZVLSR2t-dx4aaBGpN5I-BfwESATeftN1AD2Dp71BgW0tRY8EL64eWdBk447HS5DkMQeZKo-GMBkfW4K5I6IUk854DDG8j6wdnEXuwohR_rZRPK4PWGz08lmtEvBRf_bLxYX2FMVvj2GSoaTk9f_x5yMp178TQ1A"/>
+</div>
+<div class="mt-4">
+<p class="font-label-caps text-label-caps text-on-surface-variant">CULTIVATED TASTE</p>
+<h4 class="font-headline-md text-primary">Midnight Ganache</h4>
+</div>
+</div>
+<!-- Square Inset -->
+<div class="col-span-12 md:col-span-4 group overflow-hidden reveal-on-scroll" style="transition-delay: 200ms;">
+<div class="aspect-square overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A top-down architectural shot of a round marble table set for two. Pristine white linen napkins are folded with geometric precision next to minimalist silver cutlery. A single crystal glass of sparkling water catches a ray of light, creating a prismatic effect. The scene captures the quiet hospitality and premium minimalist brand identity of Epicurean Modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwOB6-XI0FvRrJNL60AA2Ua-7AxEAVE5oUtV5uN47aEIyOVZbj6j6Oqqirh8-EC7nHDA-JgyvnyJpAU7wmNTtJrQkTdEtH8gMZMZhxadigsKndZx0E_mB3rm0zPVlhMdMUJQwNGPipCblzVqTlbUSJWjbZtEWT3Xcx7aKxEH17O7Ca58l9_y0yAKrGSLkVJHXVCJDqMXAIGJvmHeDnsC1MEOtv2TPb8JpZ9uc26tsw87R4RDVvFOXOMw"/>
+</div>
+</div>
+<!-- Horizontal Detail -->
+<div class="col-span-12 md:col-span-4 group overflow-hidden reveal-on-scroll" style="transition-delay: 300ms;">
+<div class="aspect-[4/3] overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A macro shot of a chef's hands delicately placing a micro-herb garnish onto a vibrant beetroot carpaccio using silver tweezers. The chef wears a crisp white coat, and the background is a blurred professional kitchen in charcoal and stainless steel. The image conveys professional reliability and extreme attention to detail in a high-end culinary environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArojR0QqOLvFfUt089wgs6r3CBGh7_Fs7KTYC_OsDW8kWsIzLfQJU4mFszAT2F-TiitX9bONdSbgO7yTnncvr94QlEWCBTLV0lf9yBN814gLUkl8XhIcGfEOCUI5p3XearoFSGlxp-_yClERVr2v_u_RZVDSMBLce2XwxxDqRYn6zAshv2iDPchCbsvpsPoPM9t4lr42iV0N1-5IYVE8cw0cq1YeqgUZY7dj-eT2DumE8lZkArANDiAw"/>
+</div>
+<div class="mt-4">
+<p class="font-label-caps text-label-caps text-on-surface-variant">THE PROCESS</p>
+<h4 class="font-headline-md text-primary">Precision Garnish</h4>
+</div>
+</div>
+<!-- Wide Atmosphere -->
+<div class="col-span-12 md:col-span-8 group overflow-hidden reveal-on-scroll" style="transition-delay: 400ms;">
+<div class="aspect-[16/9] overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A moody, atmospheric shot of the cocktail bar at Epicurean Modern during twilight. A row of backlit premium spirit bottles glows softly against a dark oak backdrop. A bartender is seen in motion, creating a blurred trail of a cocktail shake. The lighting is low and intimate, featuring warm terracotta and gold tones that contrast with the cool evening light outside." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXYrnI_gUJW6qPu-CZzeOK9-ZPDCT_Pjk0VzmTIffI6AJa-djGGghhbgodp6E1i3ALSNLGhZlKmO8sVlMgv0db_YlLnacjSEnyk_2SgPyoGp2iuvRkMKiDR1pisPjF9r4sSxnAN07xcARE8nSAW-2bKgBAuk7NroxVjBgKKIfw4MGVX0uZ9lLAVc4QA48CFAxfGg68CeQ4LY_lbC0eQjIXeSCtIA8Gb2Ln5UMOysnbxwtUQ83oxuF5MQ"/>
+</div>
+<div class="mt-4 flex justify-between items-end">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">EVENING RITUALS</p>
+<h4 class="font-headline-md text-primary">The Obsidian Bar</h4>
+</div>
+<span class="font-label-caps text-label-caps text-secondary">08:00 PM</span>
+</div>
+</div>
+<!-- Complementary Portrait -->
+<div class="col-span-12 md:col-span-4 group overflow-hidden reveal-on-scroll" style="transition-delay: 500ms;">
+<div class="aspect-[3/4] overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A portrait shot of a signature cocktail in a delicate coupe glass, garnished with a single dried botanical flower. The glass is condensation-beaded, catching the soft ambient light of the restaurant. The background is a soft-focus texture of dark velvet upholstery. The image reflects the sophisticated minimalism and exclusive atmosphere of the brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcor3Xhtm6aNOpYFtcc8oVi1TZC_jIMsfEfj8xgEZqn4j9kA311KfHE17-QfsqfiCWuulZWQ2voTu589HqSFwcHax-j504NYbvFqE6zzI2TwpRlwhV7R4efiki8GTYpFe88JKesl1j4_ph-A9xg9CCbig23b3te-lUFIO9_ETPUFr3VWen3WxpoyklQfU3EO3GE8SyvserIN1KGXbG-qY0svKrDzznhZ01u3guY38ARPzNTb-li0Y_BA"/>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="mt-32 py-24 bg-surface-container-low rounded-lg text-center reveal-on-scroll">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-8">Secure Your Experience</h2>
+<p class="max-w-xl mx-auto font-body-lg text-body-lg text-on-surface-variant mb-12">
+                Tables are released 30 days in advance. We invite you to join us for a journey of the senses.
+            </p>
+<div class="flex flex-col md:flex-row gap-6 justify-center">
+<button class="bg-secondary text-on-secondary px-12 py-4 font-label-caps text-label-caps tracking-widest hover:opacity-90 transition-all">RESERVE A TABLE</button>
+<button class="border border-primary text-primary px-12 py-4 font-label-caps text-label-caps tracking-widest hover:bg-primary hover:text-on-primary transition-all">VIEW THE MENU</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-16 bg-surface-container-lowest border-t border-outline-variant/30">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center md:text-left items-start">
+<div>
+<a class="font-display-lg text-headline-md text-primary block mb-6" href="#">EPICUREAN MODERN</a>
+<p class="font-body-md text-on-surface-variant max-w-xs mx-auto md:mx-0">
+                    A destination where culinary excellence meets architectural serenity.
+                </p>
+</div>
+<div class="flex flex-col gap-4">
+<p class="font-label-caps text-label-caps text-primary mb-2">NAVIGATION</p>
+<div class="grid grid-cols-2 gap-2">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Philosophy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Menu</a>
+<a class="text-primary font-semibold font-body-md" href="#">Gallery</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Reservations</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Privacy</a>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<p class="font-label-caps text-label-caps text-primary mb-2">CONNECT</p>
+<p class="font-body-md text-on-surface-variant">1248 Culinary Avenue, Metro City</p>
+<p class="font-body-md text-on-surface-variant">+1 (555) 892-0034</p>
+<div class="flex justify-center md:justify-start gap-6 mt-4">
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined" data-icon="share">share</span></a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined" data-icon="photo_camera">photo_camera</span></a>
+</div>
+</div>
+</div>
+<div class="mt-16 text-center border-t border-outline-variant/10 pt-8">
+<p class="font-body-md text-on-surface-variant opacity-60">© 2024 EPICUREAN MODERN. ALL RIGHTS RESERVED.</p>
+</div>
+</footer>
+<script>
+        // Reveal on Scroll Logic
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+        // Smooth glass nav transition
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+                header.style.paddingTop = '12px';
+                header.style.paddingBottom = '12px';
+            } else {
+                header.classList.remove('shadow-md');
+                header.style.paddingTop = '16px';
+                header.style.paddingBottom = '16px';
+            }
+        });
+    </script>
+</body></html>
